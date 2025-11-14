@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Financiera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">💼</div>
+        <h1 class="header-title">Calculadora Financiera</h1>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="form-group">
+                <label for="monto">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Monto (S/)
+                </label>
+                <input type="number" id="monto" placeholder="Ingrese el monto" min="1">
+                <div id="error-monto" class="error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    El monto debe ser mayor a cero
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="tipo">
+                    <i class="fas fa-calendar-alt"></i>
+                    Tipo de cálculo
+                </label>
+                <select id="tipo">
+                    <option value="">-- Seleccione el tipo --</option>
+                    <option value="semanal">Semanal (6%)</option>
+                    <option value="quincenal">Quincenal (8%)</option>
+                    <option value="mensual">Mensual (10%)</option>
+                </select>
+            </div>
+            
+            <!-- Cuadro de límites para SEMANAL -->
+            <div id="limites-semanal" class="limites-card">
+                <h3><i class="fas fa-calendar-week"></i> Límites Semanal por Monto</h3>
+                <div class="limites-grid">
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 0 - 699</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="8">
+                                <option value="1">1 semana</option>
+                                <option value="2">2 semanas</option>
+                                <option value="3">3 semanas</option>
+                                <option value="4">4 semanas</option>
+                                <option value="5">5 semanas</option>
+                                <option value="6">6 semanas</option>
+                                <option value="7">7 semanas</option>
+                                <option value="8" selected>8 semanas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 700 - 1,499</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="10">
+                                <option value="1">1 semana</option>
+                                <option value="2">2 semanas</option>
+                                <option value="3">3 semanas</option>
+                                <option value="4">4 semanas</option>
+                                <option value="5">5 semanas</option>
+                                <option value="6">6 semanas</option>
+                                <option value="7">7 semanas</option>
+                                <option value="8">8 semanas</option>
+                                <option value="9">9 semanas</option>
+                                <option value="10" selected>10 semanas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 1,500 - 2,000</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="12">
+                                <option value="1">1 semana</option>
+                                <option value="2">2 semanas</option>
+                                <option value="3">3 semanas</option>
+                                <option value="4">4 semanas</option>
+                                <option value="5">5 semanas</option>
+                                <option value="6">6 semanas</option>
+                                <option value="7">7 semanas</option>
+                                <option value="8">8 semanas</option>
+                                <option value="9">9 semanas</option>
+                                <option value="10">10 semanas</option>
+                                <option value="11">11 semanas</option>
+                                <option value="12" selected>12 semanas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,001 - 2,500</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="14">
+                                <option value="1">1 semana</option>
+                                <option value="2">2 semanas</option>
+                                <option value="3">3 semanas</option>
+                                <option value="4">4 semanas</option>
+                                <option value="5">5 semanas</option>
+                                <option value="6">6 semanas</option>
+                                <option value="7">7 semanas</option>
+                                <option value="8">8 semanas</option>
+                                <option value="9">9 semanas</option>
+                                <option value="10">10 semanas</option>
+                                <option value="11">11 semanas</option>
+                                <option value="12">12 semanas</option>
+                                <option value="13">13 semanas</option>
+                                <option value="14" selected>14 semanas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,501 a más</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="16">
+                                <option value="1">1 semana</option>
+                                <option value="2">2 semanas</option>
+                                <option value="3">3 semanas</option>
+                                <option value="4">4 semanas</option>
+                                <option value="5">5 semanas</option>
+                                <option value="6">6 semanas</option>
+                                <option value="7">7 semanas</option>
+                                <option value="8">8 semanas</option>
+                                <option value="9">9 semanas</option>
+                                <option value="10">10 semanas</option>
+                                <option value="11">11 semanas</option>
+                                <option value="12">12 semanas</option>
+                                <option value="13">13 semanas</option>
+                                <option value="14">14 semanas</option>
+                                <option value="15">15 semanas</option>
+                                <option value="16" selected>16 semanas</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cuadro de límites para QUINCENAL -->
+            <div id="limites-quincenal" class="limites-card">
+                <h3><i class="fas fa-calendar-alt"></i> Límites Quincenal por Monto</h3>
+                <div class="limites-grid">
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 0 - 699</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="4">
+                                <option value="1">1 quincena</option>
+                                <option value="2">2 quincenas</option>
+                                <option value="3">3 quincenas</option>
+                                <option value="4" selected>4 quincenas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 700 - 1,499</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="5">
+                                <option value="1">1 quincena</option>
+                                <option value="2">2 quincenas</option>
+                                <option value="3">3 quincenas</option>
+                                <option value="4">4 quincenas</option>
+                                <option value="5" selected>5 quincenas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 1,500 - 2,000</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="6">
+                                <option value="1">1 quincena</option>
+                                <option value="2">2 quincenas</option>
+                                <option value="3">3 quincenas</option>
+                                <option value="4">4 quincenas</option>
+                                <option value="5">5 quincenas</option>
+                                <option value="6" selected>6 quincenas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,001 - 2,500</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="7">
+                                <option value="1">1 quincena</option>
+                                <option value="2">2 quincenas</option>
+                                <option value="3">3 quincenas</option>
+                                <option value="4">4 quincenas</option>
+                                <option value="5">5 quincenas</option>
+                                <option value="6">6 quincenas</option>
+                                <option value="7" selected>7 quincenas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,501 a más</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="8">
+                                <option value="1">1 quincena</option>
+                                <option value="2">2 quincenas</option>
+                                <option value="3">3 quincenas</option>
+                                <option value="4">4 quincenas</option>
+                                <option value="5">5 quincenas</option>
+                                <option value="6">6 quincenas</option>
+                                <option value="7">7 quincenas</option>
+                                <option value="8" selected>8 quincenas</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuadro de límites para MENSUAL -->
+            <div id="limites-mensual" class="limites-card">
+                <h3><i class="fas fa-calendar-month"></i> Límites Mensual por Monto</h3>
+                <div class="limites-grid">
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 0 - 699</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="1">
+                                <option value="1" selected>1 mes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 700 - 1,499</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="2">
+                                <option value="1">1 mes</option>
+                                <option value="2" selected>2 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 1,500 - 2,000</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="3">
+                                <option value="1">1 mes</option>
+                                <option value="2">2 meses</option>
+                                <option value="3" selected>3 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,001 - 2,500</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="4">
+                                <option value="1">1 mes</option>
+                                <option value="2">2 meses</option>
+                                <option value="3">3 meses</option>
+                                <option value="4" selected>4 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="limite-item">
+                        <span class="limite-rango">S/ 2,501 a más</span>
+                        <div class="periodos-selector">
+                            <select class="periodos-select" data-max="5">
+                                <option value="1">1 mes</option>
+                                <option value="2">2 meses</option>
+                                <option value="3">3 meses</option>
+                                <option value="4">4 meses</option>
+                                <option value="5" selected>5 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="botones-container">
+                <button id="calcular" class="btn calcular-btn" disabled>
+                    <i class="fas fa-calculator"></i>
+                    Calcular
+                </button>
+            </div>
+            
+            <div id="resultado" class="resultado-card">
+                <div class="result-item">
+                    <span class="result-label">
+                        <i class="fas fa-sync-alt"></i>
+                        Periodos:
+                    </span>
+                    <span id="periodos-resultado" class="result-value"></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">
+                        <i class="fas fa-chart-line"></i>
+                        Ganancia total:
+                    </span>
+                    <span id="ganancia" class="result-value"></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">
+                        <i class="fas fa-piggy-bank"></i>
+                        Total acumulado:
+                    </span>
+                    <span id="total" class="result-value"></span>
+                </div>
+                <div class="result-item destacado">
+                    <span class="result-label">
+                        <i class="fas fa-credit-card"></i>
+                        Pago por periodo:
+                    </span>
+                    <span id="pago-periodo" class="result-value-destacado"></span>
+                </div>
+
+                <div class="botones-resultado">
+                    <button id="resetear" class="btn reset-btn">
+                        <i class="fas fa-redo"></i>
+                        Nuevo Cálculo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
